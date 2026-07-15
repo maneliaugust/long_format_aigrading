@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "timestamp": "2026-07-16T01:07:20.722856+02:00",
+    "status": "success",
+    "learner_id": "u12345678",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 28.0,
+    "max_grade": 30.0,
+    "grade_label": "Excellent",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:07:36.979781+02:00",
+    "status": "success",
+    "learner_id": "u98765432",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 8.5,
+    "max_grade": 30.0,
+    "grade_label": "Needs Significant Improvement",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:07:54.303235+02:00",
+    "status": "success",
+    "learner_id": "u78191898",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 29.0,
+    "max_grade": 30.0,
+    "grade_label": "Excellent",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:08:06.156519+02:00",
+    "status": "success",
+    "learner_id": "u24688642",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 20.5,
+    "max_grade": 30.0,
+    "grade_label": "Good Pass",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:15:39.867234+02:00",
+    "status": "success",
+    "learner_id": "u12345678",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 28.5,
+    "max_grade": 30.0,
+    "grade_label": "Excellent",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:15:54.397883+02:00",
+    "status": "success",
+    "learner_id": "u98765432",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 8.5,
+    "max_grade": 30.0,
+    "grade_label": "Needs Significant Improvement",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:16:12.199107+02:00",
+    "status": "success",
+    "learner_id": "u78191898",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 28.5,
+    "max_grade": 30.0,
+    "grade_label": "Excellent",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:16:24.866037+02:00",
+    "status": "success",
+    "learner_id": "u24688642",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 22.5,
+    "max_grade": 30.0,
+    "grade_label": "Good",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:26:23.270641+02:00",
+    "status": "success",
+    "learner_id": "u98765432",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 8.5,
+    "max_grade": 30.0,
+    "grade_label": "Fail",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:26:40.993740+02:00",
+    "status": "success",
+    "learner_id": "u78191898",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 28.0,
+    "max_grade": 30.0,
+    "grade_label": "Excellent",
+    "requires_human_review": false,
+    "error": null
+  },
+  {
+    "timestamp": "2026-07-16T01:27:13.260343+02:00",
+    "status": "success",
+    "learner_id": "u24688642",
+    "course_name": "BUSA 301",
+    "assignment_name": "Essay: Porter's Five Forces Analysis",
+    "score": 21.0,
+    "max_grade": 30.0,
+    "grade_label": "Good",
+    "requires_human_review": false,
+    "error": null
+  }
+]

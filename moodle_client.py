@@ -12,13 +12,14 @@ Environment variables expected (add to your .env):
     MOODLE_TOKEN=your_api_gradingbot_token
 """
 
+import html
 import json
 import logging
 import os
+import re
 from pathlib import Path
 from typing import Optional
 from bs4 import BeautifulSoup
-import re
 
 
 import requests
@@ -122,6 +123,26 @@ def extract_file_url(submission: dict) -> Optional[str]:
     return None
 
 
+def extract_onlinetext(submission: dict) -> str:
+    """
+    Pull the learner's typed essay text out of a submission record, if the
+    assignment uses the "Online text" submission type. Returns "" if none.
+    """
+    raw_html = ""
+    for plugin in submission.get("plugins", []):
+        if plugin.get("type") != "onlinetext":
+            continue
+        for field in plugin.get("editorfields", []):
+            raw_html += field.get("text", "")
+
+    if not raw_html:
+        return ""
+
+    text = html.unescape(raw_html)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 # ---------------------------------------------------------------------------
 # File download + text extraction
 # ---------------------------------------------------------------------------
@@ -149,20 +170,50 @@ def extract_pdf_text(pdf_path: str) -> str:
     return "\n".join(text_parts).strip()
 
 
+def extract_docx_text(docx_path: str) -> str:
+    """Extract plain text from a downloaded Word (.docx) submission."""
+    import docx  # local import keeps the dependency optional for non-docx flows
+
+    document = docx.Document(docx_path)
+    return "\n".join(p.text for p in document.paragraphs if p.text.strip()).strip()
+
+
+def extract_file_text(file_path: str) -> str:
+    """Dispatch text extraction based on the downloaded file's extension."""
+    suffix = Path(file_path).suffix.lower()
+    if suffix == ".pdf":
+        return extract_pdf_text(file_path)
+    if suffix == ".docx":
+        return extract_docx_text(file_path)
+    if suffix == ".txt":
+        return Path(file_path).read_text(encoding="utf-8", errors="ignore").strip()
+
+    log.warning("Unsupported file type '%s' for text extraction (%s) — skipping.", suffix, file_path)
+    return ""
+
+
 def get_submission_text(submission: dict, tmp_dir: str = "tmp_submissions") -> str:
     """
-    Convenience wrapper: given a submission record, download its file
-    (if any) and return the extracted text. Returns "" if no file found.
+    Convenience wrapper: given a submission record, return its text content
+    regardless of submission type.
+
+    Checks online-text submissions first (no download needed), then falls
+    back to downloading + extracting a file submission (PDF) if present.
+    Returns "" if neither is found.
     """
+    online_text = extract_onlinetext(submission)
+    if online_text:
+        return online_text
+
     file_url = extract_file_url(submission)
     if not file_url:
-        log.warning("No file found for submission id=%s userid=%s", submission.get("id"), submission.get("userid"))
+        log.warning("No online text or file found for submission id=%s userid=%s", submission.get("id"), submission.get("userid"))
         return ""
 
     filename = file_url.rstrip("/").split("/")[-1]
     save_path = str(Path(tmp_dir) / f"{submission['userid']}_{filename}")
     download_submission_file(file_url, save_path)
-    return extract_pdf_text(save_path)
+    return extract_file_text(save_path)
 
 
 # ---------------------------------------------------------------------------
@@ -217,15 +268,24 @@ def save_grade(
     grade: float,
     feedback_html: str = "",
     attempt_number: int = -1,
+    workflow_state: str = "",
 ) -> None:
-    """Push a grade + feedback comment back to Moodle for one learner."""
+    """
+    Push a grade + feedback comment back to Moodle for one learner.
+
+    workflow_state defaults to "" (empty), which is what Moodle expects for
+    assignments that do NOT have "Use marking workflow" enabled (the
+    common case). If your assignment has marking workflow turned on,
+    Moodle won't show the grade to students until workflow_state is
+    advanced to "released" — pass that explicitly in that case.
+    """
     params = {
         "assignmentid": assignment_id,
         "userid": userid,
         "grade": grade,
         "attemptnumber": attempt_number,
         "addattempt": 0,
-        "workflowstate": "graded",
+        "workflowstate": workflow_state,
         "applytoall": 0,
         "plugindata[assignfeedbackcomments_editor][text]": feedback_html,
         "plugindata[assignfeedbackcomments_editor][format]": 1,

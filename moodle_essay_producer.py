@@ -9,7 +9,9 @@ shape, and this script builds that exact same shape from live Moodle data
 instead of input.json.
 
 Usage:
-    python moodle_essay_producer.py --course-id 4 --assignment-id 2 \\
+    python moodle_producer.py --course-id 4 --assignment-id 2 \\
+        --course-name "BUSA 301" --assignment-name "Essay: Porter's Five Forces Analysis" \\
+        --subject-area "Business Strategy" \\
         --question-text "Apply Porter's Five Forces..." \\
         --max-grade 30 --grading-guide grading_guide.json \\
         [--host localhost]
